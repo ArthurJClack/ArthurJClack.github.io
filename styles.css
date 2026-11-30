@@ -265,7 +265,10 @@ h2, h3, .btn, .project-status, .subsection-title { font-family: var(--font-displ
     line-height: 1.3;
     letter-spacing: .04em;
     color: var(--bright);
+    overflow-wrap: anywhere;
 }
+
+.artifacts-grid .project-content h3 { font-size: 1.05rem; }
 
 .education-content h4,
 .experience-content h4 {
