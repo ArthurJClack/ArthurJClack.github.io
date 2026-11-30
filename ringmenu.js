@@ -57,16 +57,13 @@
     /* ---------- DOM ---------- */
     function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
 
-    var root = el('div', 'rm rm-overlay');
-    root.setAttribute('role', 'dialog');
-    root.setAttribute('aria-modal', 'true');
-    root.setAttribute('aria-label', 'Main menu');
+    var root = el('header', 'rm rm-overlay');
     root.innerHTML =
         '<canvas class="rm-gl" aria-hidden="true"></canvas><div class="rm-shade"></div>' +
         '<div class="rm-ui"><h1>ARTHUR<br> CLACK</h1><div class="rm-sub">SOFTWARE DEVELOPER</div>' +
-        '<div class="rm-menu" id="rmMenu"></div><div class="rm-panel" id="rmPanel"></div><div class="rm-cards" id="rmCards"></div></div>' +
+        '<nav class="rm-menu" id="rmMenu" aria-label="Main menu"></nav><div class="rm-panel" id="rmPanel" aria-live="polite"></div><div class="rm-cards" id="rmCards"></div></div>' +
         '<nav class="rm-quick" aria-label="Quick links"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="mailto:arthurjamesclack@gmail.com">Email</a><a href="https://www.linkedin.com/in/arthurclack333/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ArthurJClack" target="_blank" rel="noopener">GitHub</a></nav>' +
-        '<div class="rm-gate" id="rmGate" role="button" tabindex="0" aria-label="Start"><b>ARTHUR CLACK</b><span>TAP TO START</span></div>';
+        '<button type="button" class="rm-gate" id="rmGate" aria-label="Arthur Clack, software developer. Open the menu."><b>ARTHUR CLACK</b><span>TAP TO START</span></button>';
     document.body.appendChild(root);
 
     var menu = root.querySelector('#rmMenu'), panel = root.querySelector('#rmPanel'), cardsEl = root.querySelector('#rmCards');
@@ -91,8 +88,8 @@
         return [it.l1 || it[1] || '', it.l2 || it[2] || ''];
     }
     function show(label, a, b, withCopy) {
-        panel.innerHTML = '<h3></h3><p></p><p></p>';
-        panel.querySelector('h3').textContent = label;
+        panel.innerHTML = '<h2></h2><p></p><p></p>';
+        panel.querySelector('h2').textContent = label;
         var ps = panel.querySelectorAll('p');
         ps[0].textContent = a || ''; ps[1].textContent = b || '';
         if (withCopy) {
@@ -110,7 +107,7 @@
 
     /* ---------- pages: the site's sections open as panels over the ring ---------- */
     var pages = document.getElementById('pages');
-    var pageOpen = false;
+    var pageOpen = false, baseTitle = document.title;
     var bar = el('div', 'rm-pagebar');
     var pbBack = el('button', '', '\u25c4 Menu');
     pbBack.type = 'button';
@@ -142,6 +139,9 @@
         pauseRing();
         root.classList.add('rm-paged');
         root.querySelector('.rm-ui').setAttribute('inert', '');
+        root.querySelector('.rm-quick').setAttribute('inert', '');
+        var h = node.querySelector('h2');
+        document.title = (h ? h.textContent + ' | ' : '') + 'Arthur Clack';
     }
     function hidePage() {
         pageOpen = false;
@@ -149,6 +149,8 @@
         root.classList.remove('rm-paged');
         pages.classList.remove('on');
         root.querySelector('.rm-ui').removeAttribute('inert');
+        root.querySelector('.rm-quick').removeAttribute('inert');
+        document.title = baseTitle;
         if (menu.firstChild) menu.firstChild.focus();
     }
     function goTo(target, swap) {
@@ -216,6 +218,7 @@
         if (!stack.length) return;
         current = stack.pop();
         render(current, stack.length > 0);
+        if (menu.firstChild) menu.firstChild.focus();
     }
     function openCards() {
         inCards = true;
@@ -232,19 +235,26 @@
     }
     root.querySelector('#rmBack').onclick = closeCards;
 
+    var started = false;
     function startGate() {
+        if (started) return;
+        started = true;
         gate.classList.add('off');
+        gate.setAttribute('tabindex', '-1');
+        gate.setAttribute('aria-hidden', 'true');
         root.classList.add('rm-started');
         zoom = 1;
-        if (menu.firstChild) menu.firstChild.focus();
+        try { sessionStorage.setItem('rmStarted', '1'); } catch (e) {}
+        if (!pageOpen && menu.firstChild) menu.firstChild.focus();
     }
     gate.addEventListener('click', startGate);
-    gate.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startGate(); } });
     root.querySelector('#rmMore').onclick = function () { goTo('#projects'); };
     document.addEventListener('keydown', function (e) {
+        // any key opens the menu from the title screen
+        if (!started && e.key !== 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); startGate(); return; }
         if (e.key === 'Escape') { if (pageOpen) closePage(); else if (inCards || stack.length) back(); return; }
         if (e.key === 'Tab') {
-            var f = Array.prototype.filter.call((pageOpen ? pages : root).querySelectorAll('button, a[href], input, textarea, video[tabindex], [tabindex="0"]'), function (n) { return n.offsetParent !== null; });
+            var f = Array.prototype.filter.call((pageOpen ? pages : root).querySelectorAll('button, a[href], input, textarea, summary, video[tabindex], [tabindex="0"]'), function (n) { return n.offsetParent !== null && n.tabIndex >= 0 && !n.closest('[inert]') && getComputedStyle(n).visibility !== 'hidden'; });
             if (!f.length) return;
             var first = f[0], last = f[f.length - 1];
             if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -363,5 +373,7 @@
     /* ---------- boot ---------- */
     render(TREE, false);
     fromHash(true);
+    // coming back in the same visit skips the title screen
+    try { if (sessionStorage.getItem('rmStarted')) startGate(); } catch (e) {}
     if (window.THREE) startRender(); else loadThree();
 }());
