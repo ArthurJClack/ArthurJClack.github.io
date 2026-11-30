@@ -10,7 +10,7 @@
     var TREE = [
         { label: 'Projects', cards: true, target: '#projects' },
         { label: 'Experience', target: '#experience', l1: 'Where I have worked.', l2: 'UW, Blue Origin, King County.', kids: [
-            ['UW', 'Software Developer Intern, July 2025 to now.', 'Go, TypeScript, PostgreSQL and AWS. Requirements to deployment on a web app for UW staff.'],
+            ['UW', 'Software Developer Intern, July 2025 to now.', 'Go, TypeScript, PostgreSQL and AWS. Requirements to release on a web app for UW staff.'],
             ['Blue Origin', 'Security and Onsite IT Support, Sep 2024 to Jan 2025.', 'Built an internal web app tied to access-control systems, used by 25,000+ employees.'],
             ['King County', 'Contract Specialist Intern II, Mar to Dec 2023.', '600+ contracts with zero compliance issues. Led 4 interns on a compliance database.']
         ] },
