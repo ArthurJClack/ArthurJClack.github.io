@@ -1,6 +1,11 @@
 /* Page styles: the sections that open as glass panels over the ring world.
    The landing menu itself lives in ringmenu.css. */
 
+/* Fonts are served from this site (Orbitron and Rajdhani, SIL Open Font License). */
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/orbitron.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/rajdhani-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rajdhani'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/rajdhani-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
     --bg: #02060a;
     --cyan: #7fd8ff;
@@ -150,7 +155,7 @@ h2, h3, .btn, .project-status, .subsection-title { font-family: var(--font-displ
 .btn-secondary:hover { color: #fff; background-color: rgba(127, 216, 255, .24); }
 
 /* ===== Icon tiles ===== */
-.project-header, .experience-header, .education-icon, .contact-item > i {
+.project-header, .experience-header, .education-icon {
     width: 44px;
     height: 44px;
     flex: none;
@@ -623,6 +628,8 @@ figcaption {
     gap: 14px;
     padding: 10px 14px;
 }
+
+.contact-item > i { width: 22px; height: 22px; margin: 0 4px; color: var(--cyan); }
 
 .contact-item h4 {
     font: 500 .7rem var(--font-display);

@@ -139,11 +139,13 @@
         });
         if (!pageOpen) pbBack.focus();
         pageOpen = true;
+        pauseRing();
         root.classList.add('rm-paged');
         root.querySelector('.rm-ui').setAttribute('inert', '');
     }
     function hidePage() {
         pageOpen = false;
+        resumeRing();
         root.classList.remove('rm-paged');
         pages.classList.remove('on');
         root.querySelector('.rm-ui').removeAttribute('inert');
@@ -258,7 +260,8 @@
         if (!window.THREE) { noGL(); return; }
         var THREE = window.THREE, cv = root.querySelector('.rm-gl');
         try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { noGL(); return; }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        // phones have dense screens and small GPUs: 1.5x is plenty behind a menu
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
         scene = new THREE.Scene(); scene.background = new THREE.Color(0x02060a);
         cam = new THREE.PerspectiveCamera(48, 1, .1, 400);
 
@@ -318,6 +321,7 @@
         if (!ready) return;
         var w = window.innerWidth, h = window.innerHeight;
         renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.position.z = baseZ();
+        if (!rafId) renderer.render(scene, cam);
     }
     function frame() {
         rafId = requestAnimationFrame(frame);
@@ -336,15 +340,28 @@
     var hiddenAt = 0;
     document.addEventListener('visibilitychange', function () {
         if (document.hidden) { hiddenAt = performance.now(); stopRender(); }
-        else if (ready) { t0 += performance.now() - hiddenAt; if (!rafId) frame(); }
+        else if (ready && !pageOpen) { t0 += performance.now() - hiddenAt; if (!rafId) frame(); }
     });
-    function startRender() { buildScene(); if (ready && !rafId) { t0 = performance.now(); frame(); } }
+    function startRender() { buildScene(); if (ready && !rafId && !pageOpen && !document.hidden) { if (!t0) t0 = performance.now(); frame(); } else if (ready && !rafId) { cam.lookAt(0, 0, -2); renderer.render(scene, cam); } }
     function stopRender() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+    // The ring freezes while a page covers it, so reading a page costs no GPU time.
+    var pausedAt = 0;
+    function pauseRing() { if (rafId) { pausedAt = performance.now(); stopRender(); } }
+    function resumeRing() { if (ready && !rafId && !document.hidden) { if (pausedAt) t0 += performance.now() - pausedAt; pausedAt = 0; frame(); } }
+    // three.js is big, so it loads after the menu is already up and usable.
+    function loadThree() {
+        var s = document.createElement('script');
+        s.src = 'vendor/three.min.js';
+        s.async = true;
+        s.onload = startRender;
+        s.onerror = noGL;
+        document.head.appendChild(s);
+    }
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', function (e) { tx = e.clientX / window.innerWidth * 2 - 1; ty = e.clientY / window.innerHeight * 2 - 1; });
 
     /* ---------- boot ---------- */
     render(TREE, false);
-    startRender();
     fromHash(true);
+    if (window.THREE) startRender(); else loadThree();
 }());

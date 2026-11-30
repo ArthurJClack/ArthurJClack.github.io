@@ -33,13 +33,13 @@
     }
     </script>
     <meta name="theme-color" content="#02060a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&display=swap">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="ringmenu.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="icons.css">
 </head>
 <body>
     <noscript><nav style="padding:12px 16px;border-bottom:1px solid #2f8fd0;font:600 16px Rajdhani,Arial,sans-serif;letter-spacing:.1em;text-align:center">JavaScript is off, so here is the plain page. <a href="#about">About</a> · <a href="#experience">Experience</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#resume">Resume</a> · <a href="#contact">Contact</a></nav></noscript>
@@ -175,7 +175,7 @@
                     </a>
                 </div>
                 <div class="resume-viewer">
-                    <a href="resume.pdf" target="_blank" rel="noopener"><img src="resume.png" alt="Arthur Clack Resume" loading="lazy"></a>
+                    <a href="resume.pdf" target="_blank" rel="noopener"><picture><source srcset="resume.webp" type="image/webp"><img src="resume.png" alt="Arthur Clack's one-page resume. Opens the PDF." width="816" height="1056" loading="lazy" decoding="async"></picture></a>
                 </div>
             </div>
         </div>
@@ -367,63 +367,63 @@
                             <div class="crpg-thumbs">
                                 <figure>
                                     <a href="media/secret/pioneer-square.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/pioneer-square.webp" type="image/webp">
+                                        <source srcset="media/secret/pioneer-square-480.webp 480w, media/secret/pioneer-square.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/pioneer-square.jpg" alt="A street in Pioneer Square, Seattle, built from OpenStreetMap data" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Pioneer Square</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/squad-fight.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/squad-fight.webp" type="image/webp">
+                                        <source srcset="media/secret/squad-fight-480.webp 480w, media/secret/squad-fight.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/squad-fight.jpg" alt="A turn-based squad fight with the turn order bar and ability hotbar" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Squad fight</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/character-creator.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/character-creator.webp" type="image/webp">
+                                        <source srcset="media/secret/character-creator-480.webp 480w, media/secret/character-creator.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/character-creator.jpg" alt="The character creator on the cyberware page" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Character creator</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/tacoma.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/tacoma.webp" type="image/webp">
+                                        <source srcset="media/secret/tacoma-480.webp 480w, media/secret/tacoma.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/tacoma.jpg" alt="A street in Tacoma near Union Station, built from OpenStreetMap and filled in with alleys and infill buildings" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Tacoma</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/arcade.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/arcade.webp" type="image/webp">
+                                        <source srcset="media/secret/arcade-480.webp 480w, media/secret/arcade.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/arcade.jpg" alt="A walk-in arcade interior lit in purple and blue" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Arcade</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/garage.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/garage.webp" type="image/webp">
+                                        <source srcset="media/secret/garage-480.webp 480w, media/secret/garage.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/garage.jpg" alt="A walk-in garage with a car up on a lift" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Garage</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/street-stall.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/street-stall.webp" type="image/webp">
+                                        <source srcset="media/secret/street-stall-480.webp 480w, media/secret/street-stall.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/street-stall.jpg" alt="A drink stall on the sidewalk at night" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Street stall</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/inventory.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/inventory.webp" type="image/webp">
+                                        <source srcset="media/secret/inventory-480.webp 480w, media/secret/inventory.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/inventory.jpg" alt="The BG3-style inventory, looting a car trunk with an item tooltip open" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Inventory</figcaption>
                                 </figure>
                                 <figure>
                                     <a href="media/secret/motion.jpg" target="_blank" rel="noopener"><picture>
-                                        <source srcset="media/secret/motion.webp" type="image/webp">
+                                        <source srcset="media/secret/motion-480.webp 480w, media/secret/motion.webp 960w" sizes="(max-width: 600px) 45vw, 240px" type="image/webp">
                                         <img src="media/secret/motion.jpg" alt="A lineup of characters in procedural poses: idle, walk, run, crouch, aim, prone, sit, down" width="960" height="540" loading="lazy" decoding="async">
                                     </picture></a>
                                     <figcaption>Body motion</figcaption>
@@ -776,7 +776,6 @@
     </main>
 
     <script src="media.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="ringmenu.js" defer></script>
 </body>
 </html>
