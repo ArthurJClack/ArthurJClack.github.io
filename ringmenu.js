@@ -35,14 +35,22 @@
         { label: 'Resume', target: '#resume', l1: 'The one-pager.', l2: 'View it or download the PDF.' }
     ];
 
+    // The five artifacts come first, in order. Everything else follows.
     var PROJECTS = [
+        { a: 1, n: 'This Portfolio', st: 'Live', d: 'The site you are on. Hand-written HTML, CSS and vanilla JavaScript with no framework or build step, on GitHub Pages.', t: ['HTML', 'CSS', 'JavaScript'], l: [['Code', 'https://github.com/ArthurJClack/ArthurJClack.github.io']] },
+        { a: 2, n: 'ApplyBot', st: 'In progress', d: 'A job application assistant with a desktop app. It finds postings from sources like Greenhouse, Lever and Ashby, scores the fit, tailors a resume and cover letter from one plain-text profile file (a code-level guard rejects invented facts), and fills in the application form in a real browser. You review before anything is sent. Works with OpenAI, Anthropic, Gemini or local Ollama models, or with no AI at all.', t: ['Python', 'Playwright', 'LLM APIs', 'MCP'], l: [['Code', 'https://github.com/ArthurJClack/applybot']] },
+        { a: 3, n: 'wetwaresuite', st: 'v0.2.2 released', d: 'An all-in-one, lightweight software suite: CAD and blueprints, 3D printing, photo and paint, 3D modeling and sculpting, audio, video, game assets, office, circuits, maps and a universal file toolkit. 13 small standalone apps on one shared core that hand work to each other. Offline, no account, installers for Windows, macOS and Linux, and Claude can drive every app over MCP. GPL-3.0.', t: ['C++20', 'Rust', 'MCP'], l: [['Download', 'https://github.com/ArthurJClack/wetwaresuite/releases/latest'], ['Code', 'https://github.com/ArthurJClack/wetwaresuite']] },
+        { a: 4, n: 'Articulate', st: 'Team of 2', d: 'A pronunciation practice app built for a friend who grew up speaking Ukrainian and wants a closer American accent. Practice by reading, listening or speaking, and a speech model in the browser colors each sound green to red. Recordings never leave the phone. I built the practice side: Speak, Listen and Read.', t: ['JavaScript', 'ONNX Runtime Web', 'Speech scoring'], l: [['Code', 'https://github.com/iiSurf/articulate']] },
+        { a: 5, n: 'SECRET (working title)', st: 'In development', d: 'A Pacific Northwest cyberpunk CRPG in the spirit of Baldur\'s Gate 3, in Godot 4 with a PS1-era look. So far: real Seattle and Tacoma streets from OpenStreetMap full of people living daily routines and walk-in shops, a Cyberpunk RED-style character creator, turn-based fights on foot and in cars, real ballistics, multi-floor stealth levels in the style of Metal Gear Solid, and the first two missions.', t: ['Godot 4', 'OpenStreetMap', 'Turn-based'], l: [] },
         { n: 'Shitbox Rally', st: 'v0.7.6.35 released', d: 'A rally game about tired old cars on endless procedurally generated stages with pace notes and a PS1/PS2-era look. Built from the physics up in Godot 4 with Jolt: 14 road surfaces, real roads from California, Colorado, the Alps and Washington, parts that wear out and damage that sticks, night driving and weather. Steam and LAN multiplayer, split-screen, CB-radio voice chat, a car radio for your friends, and force feedback for MOZA, Fanatec, Logitech, Thrustmaster and Simagic wheels. 60 cars, a race track with laps, and a garage computer with an ECU tuning app, a repair guide and an AI Lab where driving brains learn to drive.', t: ['Godot 4', 'Jolt', 'Steamworks', 'Shaders'], l: [['Download', 'https://github.com/ArthurJClack/shitboxrally-releases/releases/latest'], ['Releases', 'https://github.com/ArthurJClack/shitboxrally-releases']] },
+        { n: 'FOR/AGAINST', st: 'Playable builds', d: 'Squad-based real-time tactics with a PS2 look: house clearing, drones, long-range fights and realistic ballistics, with smart AI and no tile grid.', t: ['Godot 4', 'Real-time tactics', 'AI'], l: [['Releases', 'https://github.com/ArthurJClack/mars/releases']] },
+        { n: 'SHELLS', st: 'Gunplay demo', d: 'A survival horror shooter on a dead colony ship. The first slice is a firing range built to get the guns right: simulated rounds with drop and drag, ammo types loaded by magazine, and fully procedural gun handling.', t: ['Godot 4', 'Jolt', 'Ballistics'], l: [['Releases', 'https://github.com/ArthurJClack/shells-release']] },
+        { n: 'Cat Game', st: 'Prototype', d: 'A first-person cat puzzle game where everything is procedural: the cat model, its animation and the levels. The cat has weight and momentum, with hops, aimed leaps and pounces.', t: ['Godot 4', 'Procedural animation'], l: [['Code', 'https://github.com/ArthurJClack/catgame']] },
+        { n: 'HQ', st: 'Released', d: 'The team app for Fish Market Studios, the small studio these games are made under. One Go program that opens in your browser with no server to run: a dashboard for every game, one-click update, push and publish, a project board, a change feed and team chat.', t: ['Go', 'GitHub API', 'Git'], l: [['Code', 'https://github.com/ArthurJClack/devsuite']] },
+        { n: 'Cleaning company software', st: 'In progress', d: 'Software for running a cleaning company. The foundation is built: staff sign-in with two-factor authentication, team roles, an audit log, notifications and settings.', t: ['Next.js', 'TypeScript', 'Prisma'], l: [] },
+        { n: 'BinaryIDE', st: 'Released', d: 'An editor for writing LC-3 programs in straight machine code. Every line is decoded as you type, split into its fields and labeled with its memory address.', t: ['JavaScript', 'Desktop app', 'LC-3'], l: [['Download', 'https://github.com/ArthurJClack/binaryide/releases/latest'], ['Code', 'https://github.com/ArthurJClack/binaryide']] },
         { n: 'WA Commute Crash Risk', st: 'Live', d: 'Maps every fatal traffic crash in Washington from 2010 to 2024 using NHTSA data and estimates your odds of a crash on your own commute. Map it as points or a heat map, filter by cause, and compare alternate routes.', t: ['JavaScript', 'Leaflet', 'Open data'], l: [['Live app', 'https://arthurjclack.github.io/wa-commute-crash-risk/'], ['Code', 'https://github.com/ArthurJClack/wa-commute-crash-risk']] },
-        { n: 'ApplyBot', st: 'In progress', d: 'A job application assistant with a desktop app. It finds postings from sources like Greenhouse, Lever and Ashby, scores the fit, tailors a resume and cover letter from one plain-text profile file (a code-level guard rejects invented facts), and fills in the application form in a real browser. You review before anything is sent. Works with OpenAI, Anthropic, Gemini or local Ollama models, or with no AI at all.', t: ['Python', 'Playwright', 'LLM APIs', 'MCP'], l: [['Code', 'https://github.com/ArthurJClack/applybot']] },
         { n: 'AUTO3D', st: 'In progress', d: 'A website for sharing 3D models of car parts, built for 3D printing and fabrication.', t: ['Web', 'CAD', '3D printing'], l: [['Code', 'https://github.com/ArthurJClack/AUTO3D']] },
-        { n: 'wetwaresuite', st: 'v0.2.2 released', d: 'An all-in-one, lightweight software suite: CAD and blueprints, 3D printing, photo and paint, 3D modeling and sculpting, audio, video, game assets, office, circuits, maps and a universal file toolkit. 13 small standalone apps on one shared core that hand work to each other. Offline, no account, installers for Windows, macOS and Linux, and Claude can drive every app over MCP. GPL-3.0.', t: ['C++20', 'Rust', 'MCP'], l: [['Download', 'https://github.com/ArthurJClack/wetwaresuite/releases/latest'], ['Code', 'https://github.com/ArthurJClack/wetwaresuite']] },
-        { n: 'Articulate', st: 'Team of 2', d: 'A pronunciation practice app built for a friend who grew up speaking Ukrainian and wants a closer American accent. Practice by reading, listening or speaking, and a speech model in the browser colors each sound green to red. Recordings never leave the phone. I built the practice side: Speak, Listen and Read.', t: ['JavaScript', 'ONNX Runtime Web', 'Speech scoring'], l: [['Code', 'https://github.com/iiSurf/articulate']] },
-        { n: 'SECRET (working title)', st: 'In development', d: 'A Pacific Northwest cyberpunk CRPG in the spirit of Baldur\'s Gate 3, in Godot 4 with a PS1-era look. So far: real Seattle and Tacoma streets from OpenStreetMap full of people living daily routines and walk-in shops, a Cyberpunk RED-style character creator, turn-based fights on foot and in cars, real ballistics, multi-floor stealth levels in the style of Metal Gear Solid, and the first two missions.', t: ['Godot 4', 'OpenStreetMap', 'Turn-based'], l: [] },
         { n: 'ML and cryptography', st: 'Hands-on', d: 'I teach cars to drive with machine learning: small neural nets that learn from the road, tuned until they hold a line. I also work in weight space, shaping a network by programming its weights directly instead of only training them. Cryptography is the other thing I am studying, learning how hashing, encryption and signatures work and how to use them safely in real software.', t: ['Neural networks', 'Weight-space programming', 'Cryptography'], l: [] }
     ];
 
@@ -54,7 +62,7 @@
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Main menu');
     root.innerHTML =
-        '<canvas class="rm-gl" aria-hidden="true"></canvas><div class="rm-shade"></div><div class="rm-scan"></div>' +
+        '<canvas class="rm-gl" aria-hidden="true"></canvas><div class="rm-shade"></div>' +
         '<div class="rm-ui"><h1>ARTHUR<br> CLACK</h1><div class="rm-sub">SOFTWARE DEVELOPER</div>' +
         '<div class="rm-menu" id="rmMenu"></div><div class="rm-panel" id="rmPanel"></div><div class="rm-cards" id="rmCards"></div></div>' +
         '<nav class="rm-quick" aria-label="Quick links"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="mailto:arthurjamesclack@gmail.com">Email</a><a href="https://www.linkedin.com/in/arthurclack333/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ArthurJClack" target="_blank" rel="noopener">GitHub</a></nav>' +
@@ -65,11 +73,17 @@
     var gate = root.querySelector('#rmGate'), sub = root.querySelector('.rm-sub');
     var stack = [], current = TREE, inCards = false, lastFocus = null;
 
-    cardsEl.innerHTML = PROJECTS.map(function (p) {
-        return '<div class="rm-card' + (p.soon ? ' soon' : '') + '"><h3>' + p.n + '</h3>' + (p.st ? '<div class="st">' + p.st + '</div>' : '') +
+    function cardHTML(p) {
+        return '<div class="rm-card' + (p.a ? ' art' : '') + '">' + (p.a ? '<div class="no">Artifact ' + p.a + '</div>' : '') + '<h3>' + p.n + '</h3>' + (p.st ? '<div class="st">' + p.st + '</div>' : '') +
             '<p>' + p.d + '</p>' + (p.t.length ? '<div class="tg">' + p.t.map(function (x) { return '<i>' + x + '</i>'; }).join('') + '</div>' : '') +
             (p.l.length ? '<div class="ln">' + p.l.map(function (k) { return '<a href="' + k[1] + '" target="_blank" rel="noopener">' + k[0] + '</a>'; }).join('') + '</div>' : '') + '</div>';
-    }).join('') + '<div style="grid-column:1/-1;text-align:center"><button type="button" class="rm-back" id="rmMore">Full details</button> <button type="button" class="rm-back" id="rmBack">Back</button></div>';
+    }
+    var arts = PROJECTS.filter(function (p) { return p.a; }), rest = PROJECTS.filter(function (p) { return !p.a; });
+    cardsEl.innerHTML =
+        '<div class="rm-cardbar"><button type="button" class="rm-back" id="rmBack">\u25c4 Back</button><h2>Projects</h2><button type="button" class="rm-back" id="rmMore">Full details</button></div>' +
+        '<div class="rm-grid rm-arts">' + arts.map(cardHTML).join('') + '</div>' +
+        '<h2 class="rm-more">More projects</h2>' +
+        '<div class="rm-grid">' + rest.map(cardHTML).join('') + '</div>';
 
     /* ---------- menu logic ---------- */
     function itemLines(it) {
@@ -98,9 +112,19 @@
     var pages = document.getElementById('pages');
     var pageOpen = false;
     var bar = el('div', 'rm-pagebar');
-    var pbBack = el('button', '', '\u25c4 Back');
+    var pbBack = el('button', '', '\u25c4 Menu');
     pbBack.type = 'button';
     bar.appendChild(pbBack);
+    // links to every page, so you can move between them without going back to the menu
+    var pbNav = el('nav');
+    pbNav.setAttribute('aria-label', 'Pages');
+    [['#about', 'About'], ['#experience', 'Experience'], ['#projects', 'Projects'], ['#skills', 'Skills'], ['#education', 'Education'], ['#resume', 'Resume'], ['#contact', 'Contact']].forEach(function (p) {
+        var a = el('a', '', p[1]);
+        a.href = p[0];
+        a.addEventListener('click', function (e) { e.preventDefault(); goTo(p[0], true); });
+        pbNav.appendChild(a);
+    });
+    bar.appendChild(pbNav);
     if (pages) pages.insertBefore(bar, pages.firstChild);
 
     var pushed = false;
@@ -108,20 +132,28 @@
         Array.prototype.forEach.call(pages.querySelectorAll('section'), function (s) { s.classList.toggle('on', s === node); });
         pages.classList.add('on');
         pages.scrollTop = 0;
+        Array.prototype.forEach.call(pbNav.children, function (a) {
+            var cur = a.getAttribute('href') === '#' + node.id;
+            if (cur) { a.setAttribute('aria-current', 'page'); if (a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+            else a.removeAttribute('aria-current');
+        });
+        if (!pageOpen) pbBack.focus();
         pageOpen = true;
+        root.classList.add('rm-paged');
         root.querySelector('.rm-ui').setAttribute('inert', '');
-        pbBack.focus();
     }
     function hidePage() {
         pageOpen = false;
+        root.classList.remove('rm-paged');
         pages.classList.remove('on');
         root.querySelector('.rm-ui').removeAttribute('inert');
         if (menu.firstChild) menu.firstChild.focus();
     }
-    function goTo(target) {
+    function goTo(target, swap) {
         var node = pages && pages.querySelector(target);
         if (!node) return;
-        if (location.hash !== target) { try { history.pushState(null, '', target); pushed = true; } catch (e) {} }
+        // moving between pages replaces the entry, so Menu (and the browser's back) is always one step
+        if (location.hash !== target) { try { if (swap && pageOpen) history.replaceState(null, '', target); else { history.pushState(null, '', target); pushed = true; } } catch (e) {} }
         openPage(node);
     }
     function closePage() {
@@ -185,13 +217,14 @@
     }
     function openCards() {
         inCards = true;
-        menu.style.display = 'none'; panel.style.display = 'none'; sub.style.display = 'none';
+        root.classList.add('rm-incards');
         cardsEl.classList.add('on');
-        root.querySelector('.rm-card a, #rmBack').focus();
+        root.querySelector('.rm-ui').scrollTop = 0;
+        root.querySelector('#rmBack').focus();
     }
     function closeCards() {
         inCards = false;
-        menu.style.display = ''; panel.style.display = ''; sub.style.display = '';
+        root.classList.remove('rm-incards');
         cardsEl.classList.remove('on');
         if (menu.firstChild) menu.firstChild.focus();
     }
