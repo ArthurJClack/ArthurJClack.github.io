@@ -293,7 +293,8 @@
                         <p>A job application assistant with a desktop app. It finds postings from sources like Greenhouse, Lever and Ashby, scores how well they fit, and tailors a resume and cover letter from one plain-text profile file. A code-level guard rejects invented facts.</p>
                         <details class="more">
                             <summary>More</summary>
-                            <p>It fills in the application form in a real browser, saves answers for next time, and asks you before submitting. Works with OpenAI, Anthropic, Gemini or local Ollama models, or with no AI at all, and can be driven from Claude over MCP.</p>
+                            <p>It fills in the application form in a real browser, saves answers for next time, and asks you before submitting.</p>
+                            <p>The newer Live mode runs a queue of jobs through a Firefox extension: it handles Greenhouse, Lever, Ashby and Workable forms, waits for you on Workday and other sign-in pages, never sends the same form twice, and picks the queue back up after a restart. Works with OpenAI, Anthropic, Gemini or local Ollama models, or with no AI at all, and can be driven from Claude over MCP.</p>
                         </details>
                         <div class="experience-skills">
                             <span>Python</span><span>Playwright</span><span>LLM APIs</span><span>MCP</span>
@@ -447,7 +448,7 @@
                     <div class="project-content">
                         <div class="card-head">
                             <h3>Shitbox Rally</h3>
-                            <p class="project-status live">v0.7.6.35 released</p>
+                            <p class="project-status live">v0.7.7.21 released</p>
                         </div>
                         <div class="card-split">
                             <div class="card-media">
@@ -501,16 +502,20 @@
                             </div>
                             <div class="card-body">
                                 <p>A rally racing game about tired old cars on procedurally generated stages, with a PS1/PS2-era look. Built from the physics up in Godot 4 with Jolt: raycast suspension, a slip-ratio/slip-angle tire model, simulated clutch, gearboxes and differentials, and engine sounds rendered from real torque curves.</p>
-                                <p>Steam lobbies or join by IP, split-screen on one PC, push-to-talk voice that sounds like a CB radio and fades with distance, and a car radio that plays your own music for your friends. Force feedback for MOZA, Fanatec, Logitech, Thrustmaster and Simagic wheels, night driving with warming-up halogens and HIDs, and weather that dries out as the field goes through.</p>
-                                <p>Stuff wears out: clutches fade, turbos heat-soak, radiators get holed and a money shift costs you the engine. Damage sticks, with dents and knocked-out alignment. Stages are procedurally generated with pace notes, and the PS1/PS2 look can be turned down if it hurts.</p>
-                                <p>Newest builds add a proper race track with laps, six boss cars you can race and drive yourself, early VR support, and a garage computer with an ECU app for tuning your engine, a repair guide that highlights parts on the car, and an AI Lab where driving brains learn to drive.</p>
+                                <p>Lately a lot of the work has been performance: dozens of numbered optimization passes, each one checked by building the same stages and proving the output is identical before it ships. Some results: AI speed planning 42% faster, the suspension solve 35%, snow and ice roads 38%, and render time down 15%. There's an in-game benchmark that streams results to a stats server, a hitch bench for stutters, and a custom clang build of the Godot export template.</p>
+                                <details class="more">
+                                    <summary>More</summary>
+                                    <p>Steam lobbies or join by IP, split-screen on one PC, push-to-talk voice that sounds like a CB radio and fades with distance, and a car radio that plays your own music for your friends. Force feedback for MOZA, Fanatec, Logitech, Thrustmaster and Simagic wheels, night driving with warming-up halogens and HIDs, and weather that dries out as the field goes through.</p>
+                                    <p>Stuff wears out: clutches fade, turbos heat-soak, radiators get holed and a money shift costs you the engine. Damage sticks, with dents and knocked-out alignment. Stages are procedurally generated with pace notes, and the PS1/PS2 look can be turned down if it hurts.</p>
+                                    <p>Recent builds add a proper race track with laps, six boss cars you can race and drive yourself, early VR support, and a garage computer with an ECU app, a repair guide that highlights parts on the car, and an AI Lab where driving brains learn to drive. The newest one is a realism pass: springs in lb/in, engines built from parts with real turbo maps, real gear ratio sets, tires fitted to real tire data, and a lap of downtown Tacoma called Old Town Blocks.</p>
+                                </details>
                                 <ul class="project-facts">
-                                    <li><b>60</b> cars, each with its own engine and quirks</li>
+                                    <li><b>179</b> cars, each with its own engine and quirks</li>
                                     <li><b>14</b> road surfaces</li>
                                     <li><b>6</b> boss cars you can drive</li>
                                 </ul>
                                 <div class="experience-skills">
-                                    <span>Godot 4</span><span>GDScript</span><span>Jolt Physics</span><span>Steamworks</span><span>Networking</span><span>Shaders</span><span>Procedural generation</span>
+                                    <span>Godot 4</span><span>GDScript</span><span>Jolt Physics</span><span>Steamworks</span><span>Networking</span><span>Shaders</span><span>Procedural generation</span><span>Profiling</span>
                                 </div>
                                 <div class="project-links">
                                     <a href="https://github.com/ArthurJClack/shitboxrally-releases/releases/latest/download/ShitboxRally_Setup.exe" class="btn btn-primary"><i class="fas fa-download" aria-hidden="true"></i> Download for Windows</a>
