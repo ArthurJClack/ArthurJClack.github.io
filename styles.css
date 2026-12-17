@@ -598,6 +598,15 @@ figcaption {
 .sr-loops { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 10px; }
 .sr-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .crpg-hero { margin-bottom: 10px; }
+.reel-link { position: relative; }
+.reel-play {
+    position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+    display: grid; place-items: center; border-radius: 50%;
+    background: rgba(5, 10, 18, 0.72); border: 1px solid var(--cyan); color: var(--cyan);
+    transition: transform 0.15s, background 0.15s;
+}
+.reel-play::after { content: ""; margin-left: 4px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--cyan); }
+.reel-link:hover .reel-play, .reel-link:focus-visible .reel-play { transform: scale(1.12); background: rgba(5, 10, 18, 0.9); }
 .crpg-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .crpg-hero a, .crpg-thumbs a { display: block; }
 .crpg-hero a:hover img, .crpg-thumbs a:hover img { border-color: var(--cyan); }
